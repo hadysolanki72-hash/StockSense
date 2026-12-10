@@ -45,7 +45,7 @@ export default function LoginPage() {
       raw.toLowerCase().includes("networkerror") ||
       raw.toLowerCase().includes("connection refused")
     ) {
-      return "Cannot connect to StockSense backend API at http://localhost:8000. Please ensure the backend server is running.";
+      return `Cannot connect to StockSense backend API at ${API_BASE_URL}. Please ensure the backend server is running.`;
     }
     return raw || "Failed to log in. Please check your credentials.";
   };
@@ -99,7 +99,7 @@ export default function LoginPage() {
           {backendStatus === "online" ? (
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              Live API Connected &bull; Port 8000
+              Live API Connected
             </span>
           ) : backendStatus === "offline" ? (
             <div className="inline-flex items-center gap-2">
@@ -111,7 +111,7 @@ export default function LoginPage() {
                 type="button"
                 onClick={checkBackendHealth}
                 className="text-[10px] text-text-muted hover:text-text underline cursor-pointer"
-                title="Check if local backend at http://localhost:8000 is active"
+                title={`Check if the backend API at ${API_BASE_URL} is active`}
               >
                 Sync Local API
               </button>

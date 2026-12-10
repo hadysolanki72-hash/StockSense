@@ -309,7 +309,7 @@ export function generateClientInvoicePdf(
  */
 export async function downloadInvoicePdf(
   sale: SaleTransaction,
-  apiUrlBase: string = "http://localhost:8000/api/v1",
+  apiUrlBase: string = "/api/v1",
   token?: string | null,
   tenantId?: string | null,
   storeName?: string
@@ -602,7 +602,7 @@ export async function downloadSalesReport(
   sales: SaleTransaction[],
   fromDate?: string,
   toDate?: string,
-  apiUrlBase: string = "http://localhost:8000/api/v1",
+  apiUrlBase: string = "/api/v1",
   token?: string | null,
   tenantId?: string | null,
   storeName?: string
@@ -665,7 +665,7 @@ export async function downloadSalesReport(
 export async function downloadInventoryReport(
   type: "pdf" | "csv",
   products: Product[],
-  apiUrlBase: string = "http://localhost:8000/api/v1",
+  apiUrlBase: string = "/api/v1",
   token?: string | null,
   tenantId?: string | null,
   storeName?: string

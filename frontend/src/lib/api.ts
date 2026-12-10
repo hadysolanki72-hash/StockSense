@@ -15,7 +15,9 @@ import {
 } from "./demo-store";
 import { downloadInvoicePdf as downloadInvoicePdfHelper } from "./pdf-generator";
 
-export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
+// In Vercel, the backend is exposed through the root-level /api rewrite.
+// Keep NEXT_PUBLIC_API_URL as an override for local development or a separate API host.
+export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "/api/v1";
 
 // Auth & Tenant Context
 export interface UserProfile {

@@ -10,7 +10,7 @@ import {
   Receipt,
   CheckCircle2,
 } from "lucide-react";
-import { api } from "@/lib/api";
+import { API_BASE_URL, api } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
 import { AppShell } from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/Button";
@@ -44,7 +44,7 @@ export default function ReportsPage() {
         sales,
         salesFrom,
         salesTo,
-        "http://localhost:8000/api/v1",
+        API_BASE_URL,
         token,
         activeTenant?.tenant_id,
         activeTenant?.tenant_name
@@ -65,7 +65,7 @@ export default function ReportsPage() {
       await downloadInventoryReport(
         type,
         prods,
-        "http://localhost:8000/api/v1",
+        API_BASE_URL,
         token,
         activeTenant?.tenant_id,
         activeTenant?.tenant_name
